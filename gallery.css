@@ -91,7 +91,7 @@ dialog::backdrop{background:#040508b8}
 /* The canvas draws the warped surface; the original image remains the fallback. */
 body{overflow-x:clip}
 .card .picture{position:relative}
-.card .picture[data-cloth]{overflow:visible;background:transparent;border-color:transparent!important;box-shadow:none;transform:none}
+.card .picture[data-cloth]{overflow:visible;background-color:transparent;border-color:transparent!important;box-shadow:none;transform:none}
 .card .picture[data-cloth] img{opacity:0;transform:none}
 .cloth-surface{position:absolute;pointer-events:none;left:calc(-1 * var(--mesh-pad));top:calc(-1 * var(--mesh-pad));width:calc(100% + var(--mesh-pad) * 2);height:calc(100% + var(--mesh-pad) * 2)}
 .card .picture:not([data-cloth]) .cloth-surface{visibility:hidden}
@@ -327,7 +327,7 @@ body,body *{font-family:var(--vesy)!important}
 .menu,.detail{background:var(--surface);color:var(--ink);border-color:var(--line)}
 .detail[open]{border-color:var(--line)}
 .card .picture,.detail figure{background:var(--paper)}
-.card .picture[data-cloth]{background:transparent}
+.card .picture[data-cloth]{background-color:transparent}
 dialog::backdrop{background:#080808cc}
 :is(.pill,.dots,.circle,.explore,.x,.filters button){color:var(--ink);background:var(--raised);border:1px solid var(--line)}
 :is(.pill,.dots,.circle,.explore,.x,.filters button):hover{color:var(--accent);background:var(--active-tint);border-color:var(--line)}
@@ -462,7 +462,7 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.plain-prelude .enter-
  .detail .case-summary .credit-links{grid-row:5}
 }
 .detail #detail-content{clear:both}
-.detail .case-media .project-carousel figure{height:clamp(200px,calc(43vw * var(--case-first-aspect,.65)),59svh);background:transparent}
+.detail .case-media .project-carousel figure{height:clamp(200px,calc(43vw * var(--case-first-aspect,.65)),59svh);background-color:transparent}
 @media(max-width:720px){
  .detail .case-media .project-carousel figure{height:clamp(170px,calc((100vw - 54px) * var(--case-first-aspect,.65)),51svh)}
 }
@@ -471,7 +471,7 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.plain-prelude .enter-
 :root:has(.detail){scrollbar-gutter:stable}
 .detail::backdrop{backdrop-filter:none;background:#090909b8}
 .card .card-preview-strip img,.card .card-preview-strip:hover img{filter:none;transition:none}
-.card .picture[data-cloth]{background:#121212}
+.card .picture[data-cloth]{background-color:#121212}
 .detail[data-case-phase=leave] .case-media>figure,.detail[data-case-phase=leave] .project-slides{background:transparent}
 @media(max-width:720px){:root:has(.detail){scrollbar-gutter:auto}}
 
@@ -488,7 +488,7 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.plain-prelude .enter-
 .detail .project-slide-controls .pill:last-child{padding:0 14px;font-size:.85rem}
 .detail .project-slide-controls .pill:disabled{opacity:.38;cursor:default;pointer-events:none}
 .detail .project-slides{height:min(calc(100cqw * var(--active-aspect,.65)),69svh);min-height:120px;transition:height 180ms cubic-bezier(.24,.72,.22,1);overflow-anchor:none}
-.detail :is(.case-media,.project-slides) figure{background:transparent}
+.detail :is(.case-media,.project-slides) figure{background-color:transparent}
 .detail .case-media .project-carousel figure{height:100%;margin:0}
 .detail .case-inspect figure{display:block;min-width:0;margin:0}
 .detail .case-inspect figure img{display:block;width:100%;height:auto;max-height:none}
@@ -622,7 +622,7 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.plain-prelude .enter-
 .gallery-home .case-thumb-flight{will-change:transform,opacity;transform-origin:center;backface-visibility:hidden}
 .gallery-home .contact-sheet-flying>.case-thumb-toggle{z-index:7}
 
-/* Reserve space before fetching originals. Keep the small preview until load succeeds. */
+/* Posters stay centered while originals load. Use background-color on frames to avoid resetting this fit. */
 .card .art-mark-frame,.detail .project-carousel .art-mark-frame{
  background-repeat:no-repeat;background-size:contain;background-position:center;
 }
