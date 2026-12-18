@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN" data-less-effects><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="KEKEY77 · 展厅。概念设计、个人作品与摄影。"><meta name="theme-color" content="#121212"><title>KEKEY77 · 展厅</title><script src="./motion-settings.js?v=50.2"></script><link rel="stylesheet" href="./gallery.css?v=54"><link rel="icon" type="image/svg+xml" href="./identity/seal-gray.svg?v=52"><script src="./legacy-entry.js"></script><style>
+.poem-type-original{position:absolute!important;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
+.plain-prelude .poem-type-copy{pointer-events:none}
+.poem-replay{position:absolute;inset:0;margin:auto;z-index:1;width:min(100%,14em);height:100%;border:0;background:none;padding:0;cursor:pointer}
+.intro-page .poem{overflow:clip}
+.intro-page .poem-print{
+ --opening:clamp(120px,min(29svh,52vw),300px);
+ font-size:clamp(1rem,min(4.25vw,2.5svh),1.38rem);
+}
+.intro-page .poem-ink{gap:clamp(15px,3.1svh,34px)}
+.intro-page .print-stanza{font-size:inherit;line-height:1.52}
+.intro-page .print-stanza-2>span:nth-child(2){margin-bottom:var(--opening)}
+.poem-mark{
+ --mark-scale:.5;
+ position:absolute;z-index:2;top:calc(50% - .76em);left:50%;transform:translate(-50%,-50%);
+ width:calc(var(--opening)*1.06);height:calc(var(--opening)*.94);
+ display:grid;place-items:center;cursor:pointer;touch-action:manipulation;
+ user-select:none;-webkit-tap-highlight-color:transparent;
+}
+.poem-mark:focus-visible{outline:1px dashed var(--select-paper);outline-offset:3px;border-radius:40%}
+.poem-mark img{display:block;width:calc(82% * var(--mark-scale));height:auto;filter:grayscale(1) brightness(1.57);pointer-events:none}
+.poem-mark canvas{
+ display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:calc(var(--opening)*1.44*var(--mark-scale));height:calc(var(--opening)*1.44*var(--mark-scale));pointer-events:none;opacity:0;
+}
+.poem-mark[data-live] img{opacity:0}
+.poem-mark[data-live] canvas{opacity:1}
+.is-entering .poem-mark[data-live] canvas{animation:ink-exit .92s both}
+@keyframes ink-exit{
+ 0%,44%{opacity:1}
+ 100%{opacity:0}
+}
+.is-entering .poem-ink{opacity:0;filter:blur(5px);transform:scale(1.08);transition:opacity .44s,filter .54s,transform .68s}
+.is-entering .poem-mark:not([data-live]) img{animation:open-seal .72s both}
+@keyframes open-seal{24%{transform:scale(.94)}100%{opacity:0;transform:translate(8%,-4%)}}
+@media(max-height:620px){
+ .intro-page .poem-print{--opening:clamp(90px,18svh,112px);font-size:.94rem}
+ .intro-page .print-stanza{line-height:1.36}
+ .intro-page .poem-ink{gap:12px}
+ .poem-mark{top:calc(50% - .68em)}
+}
+[data-less-effects] .is-entering .poem-ink{transition:none}
+[data-less-effects] .poem-mark img{animation:none!important}
+.poem-replay:focus-visible{outline:1px solid var(--select-paper);outline-offset:8px}
+.plain-prelude .print-stanza .poem-type-glyph{display:inline;position:relative;color:transparent}
+.plain-prelude .print-stanza .poem-type-glyph.is-written{color:inherit}
+.poem-type-glyph[data-scramble]::before{content:attr(data-scramble);position:absolute;inset-inline:0;top:0;text-align:center;color:var(--muted);opacity:var(--tone,.52);font-family:var(--display);letter-spacing:0}
+.poem-type-glyph.is-cursor::after{content:"";position:absolute;inset-inline-start:calc(100% + 1px);top:.2em;width:.31em;height:.75em;background:var(--ink);pointer-events:none;animation:poem-cursor-scramble-blink .88s steps(1,end) infinite;animation-delay:var(--cursor-phase,0ms)}
+@keyframes poem-cursor-scramble-blink{0%,65%{opacity:.82}66%,100%{opacity:.13}}
+.intro-page .intro-effects{right:auto;left:max(14px,env(safe-area-inset-left))}
+.intro-page .gallery-audio{bottom:max(12px,env(safe-area-inset-bottom))}
+.intro-page .gallery-audio-toggle{color:#c0c0c0}
+.intro-page .gallery-audio .audio-note,.intro-page .gallery-audio-toggle .audio-trace{color:currentColor}
+@media(max-width:720px){.intro-page .gallery-audio .gallery-audio-label{display:none}.intro-page .gallery-audio-toggle{background:none;border:0}}
+</style></head>
+<body class="with-prelude plain-prelude intro-page">
+<main>
+<section id="poem" class="poem" aria-label="开篇诗">
+<div class="poem-print">
+<div class="poem-ink">
+<p class="print-stanza print-stanza-1"><span>白门敞开。蓝犬</span><span>衔住额上的一条皱纹。</span><span>后退，后退，手却把门</span><span>推得更开</span></p>
+<p class="print-stanza print-stanza-2"><span>秋叶越过清明</span><span>雨一下下，下到了十月。</span><span>醒着的雨把门里门外</span><span>下成了，一片地方</span></p>
+<p class="print-stanza print-stanza-3"><span>时间穿过自己的结局，</span><span>飘起来，</span><span>飘起来——</span><span>朝着我佝偻的梦</span><span class="print-end">飘来。</span></p>
+</div>
+<a class="poem-mark" href="./home.html" aria-label="KEKEY77 · 进入首页" draggable="false">
+ <img src="./identity/o2-still.webp?v=22" width="398" height="365" alt="" draggable="false">
+ <canvas aria-hidden="true"></canvas>
+</a>
+</div>
+</section>
+<button class="effects-toggle intro-effects" type="button" data-motion-control data-quick hidden>开启动效</button>
+</main>
+<div class="gallery-audio">
+<button id="gallery-audio-toggle" class="gallery-audio-toggle" type="button" aria-label="背景音乐" aria-pressed="false" title="播放背景音乐" hidden><span class="gallery-audio-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="gallery-audio-label" aria-hidden="true">音乐关闭</span><svg class="audio-note" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 18V6l11-2v12M9 18c0 1.5-1.5 2.6-3.3 2.6S3 19.7 3 18.2 4.5 16 6 16s3 .5 3 2zm11-2c0 1.5-1.5 2.6-3.3 2.6S14 17.7 14 16.2s1.5-2.2 3-2.2 3 .5 3 2z"/></svg><span class="audio-trace" aria-hidden="true"></span></button>
+<audio id="gallery-score" preload="none"></audio><span id="gallery-audio-status" class="visually-hidden" role="status"></span>
+</div>
+<script src="./gallery-audio.js?v=54"></script>
+<script>
+(() => {
+  const original = document.querySelector('.intro-page .poem-ink');
+  if (!original) return;
+  const replay = document.createElement('button');
+  replay.type = 'button';
+  replay.className = 'poem-replay';
+  replay.setAttribute('aria-label', '重播诗序');
+  original.parentNode.append(replay);
+  let stop;
+  function updateMotion() {
+    const reduced = document.documentElement.hasAttribute('data-less-effects');
+    replay.hidden = reduced;
+    if (reduced) stop?.();
+  }
+  function play() {
+    if (replay.hidden) return;
+    stop?.();
+    const copy = original.cloneNode(true);
+    copy.classList.add('poem-type-copy');
+    copy.setAttribute('aria-hidden', 'true');
+    const rows = Array.from(copy.querySelectorAll('.print-stanza > span'), (line, row) => {
+      // One downbeat across the page, then a slight pause at each punctuation mark.
+      const times = [];
+      let time = 165;
+      const glyphs = Array.from(line.textContent, (char,i) => {
+        times.push(time);
+        time += 76 + (row*19 + i*13)%38 + ('，。—'.includes(char) ? 92 : 0);
+        const glyph = document.createElement('span');
+        glyph.className = 'poem-type-glyph';
+        glyph.textContent = char;
+        return glyph;
+      });
+      line.replaceChildren(...glyphs);
+      return { glyphs, times, written: 0, cursor: -1 };
+    }).filter(row => row.glyphs.length);
+    if (!rows.length) return;
+    original.after(copy);
+    original.classList.add('poem-type-original');
+
+    const symbols = Array.from('01+×#?AX6C2/·');
+    const duration = Math.max(...rows.map(row => row.times.at(-1))) + 210;
+    const cadence = 43;
+    const start = performance.now();
+    let frame;
+    let lastBeat = -1;
+    function render(row, elapsed) {
+      const count = row.glyphs.length;
+      let target = row.written;
+      while (target < count && elapsed >= row.times[target]) target++;
+      const front = Math.min(count, target + (elapsed > 105 ? 3 : 2));
+      for (let i = row.written; i < target; i++) {
+        row.glyphs[i].removeAttribute('data-scramble');
+        row.glyphs[i].classList.add('is-written');
+      }
+      row.written = target;
+      for (let i = target; i < front; i++) {
+        row.glyphs[i].dataset.scramble = symbols[Math.floor(Math.random() * symbols.length)];
+        row.glyphs[i].style.setProperty('--tone', String(.7 - .18*(i-target)));
+      }
+      const next = elapsed >= row.times[count-1]+155 ? -1 : front - 1;
+      if (row.cursor !== next) {
+        row.glyphs[row.cursor]?.classList.remove('is-cursor');
+        row.cursor = next;
+        if (next < 0) return;
+        row.glyphs[next].style.setProperty('--cursor-phase', '-' + Math.round(elapsed % 880) + 'ms');
+        row.glyphs[next].classList.add('is-cursor');
+      }
+    }
+    function finish() {
+      cancelAnimationFrame(frame);
+      original.classList.remove('poem-type-original');
+      copy.remove();
+      window.removeEventListener('pagehide', finish);
+      stop = null;
+      document.removeEventListener('keydown', skip);
+    }
+    function skip(event) { if (event.key === 'Escape') finish(); }
+    function tick(now) {
+      const elapsed = now - start;
+      const beat = Math.floor(elapsed / cadence);
+      if (beat !== lastBeat) {
+        lastBeat = beat;
+        for (const row of rows) render(row, elapsed);
+      }
+      if (elapsed >= duration) finish();
+      else frame = requestAnimationFrame(tick);
+    }
+    window.addEventListener('pagehide', finish, { once: true });
+    stop = finish;
+    document.addEventListener('keydown', skip);
+    tick(start);
+  }
+  document.addEventListener('kekey-effects-change', () => {
+    updateMotion();
+    if (!replay.hidden) play();
+  });
+  window.addEventListener('pageshow', updateMotion);
+  replay.addEventListener('click', play);
+  updateMotion();
+  play();
+})();
+</script>
+<script src="./poem-mark.js?v=53.0"></script>
+</body></html>
