@@ -4,31 +4,21 @@
  if(!audio||!button)return;
  const hero=document.querySelector('#hero-video'),label=button.querySelector('.gallery-audio-label');
  const notice=document.querySelector('#gallery-audio-status');
- const tracks=[
-  {src:'./media/jade-rabbit.mp3',title:'Jade Rabbit (feat. Mindy Meng Wang) (Snippets) · 马海平 MHP'},
-  {src:'./media/yu-ambience.mp3',title:'Yu Ambience · Garage Heathen'}
- ];
+ const track='./media/yu-ambience.mp3';
+ audio.loop=true;
  const key='kekey-music-v1';
- let enabled=true, active=true, index=-1, attempt=0, waiting=false, failed=0;
+ let enabled=true, active=true, attempt=0, waiting=false, resumeAt=0;
  function read(){
   try{return JSON.parse(sessionStorage.getItem(key))||{};}catch{return {};}
  }
  function save(){
-  try{sessionStorage.setItem(key,JSON.stringify({enabled,index,position:audio.currentTime}));}catch{}
+  try{sessionStorage.setItem(key,JSON.stringify({enabled,track,position:resumeAt||audio.currentTime}));}catch{}
  }
  function sync(){
   const playing=!audio.paused&&!audio.ended&&!audio.error;
   button.setAttribute('aria-pressed',String(playing));
-  button.title=(playing?'暂停':'播放')+'背景音乐 · '+tracks[index].title;
+  button.title=(playing?'暂停':'播放')+'背景音乐 · Yu Ambience · Garage Heathen';
   label.textContent=playing?'音乐开启':enabled&&waiting?'开启音乐':'音乐关闭';
- }
- function pick(next,position=0){
-  attempt++;
-  index=next;
-  audio.src=tracks[index].src;
-  if(Number.isFinite(position)&&position>0)audio.currentTime=position;
-  waiting=false;
-  sync();save();
  }
  function pause(){
   attempt++;
@@ -43,7 +33,7 @@
   const token=++attempt;
   try{
    await audio.play();
-   if(token===attempt){waiting=false;failed=0;notice.textContent='';}
+   if(token===attempt){waiting=false;notice.textContent='';}
   }catch(error){
    if(token!==attempt)return;
    if(error.name==='NotAllowedError')waiting=true;
@@ -51,24 +41,33 @@
   }
   if(token===attempt)sync();
  }
- function nextTrack(){
-  // A shuffled two-song rotation never repeats a song back to back.
-  pick((index+1)%tracks.length);
-  start();
+ // A cold mobile load can discard a seek made before the stream is seekable.
+ function resumePosition(){
+  if(!resumeAt)return;
+  if(resumeAt>=audio.duration){resumeAt=0;return;}
+  const ranges=audio.seekable;
+  for(let i=0;i<ranges.length;i++){
+   if(ranges.start(i)<=resumeAt&&resumeAt<=ranges.end(i)){
+    audio.currentTime=resumeAt;
+    resumeAt=0;
+    break;
+   }
+  }
  }
+ for(const event of ['loadedmetadata','progress','canplay','timeupdate'])audio.addEventListener(event,resumePosition);
  function restore(fresh){
   const saved=read();
   enabled=saved.enabled!==false;
-  if(!fresh&&Number.isInteger(saved.index)&&tracks[saved.index])pick(saved.index,saved.position);
-  else pick(Math.floor(Math.random()*tracks.length));
-  start();
+  // The previous two-track player stored this track at index 1.
+  const sameTrack=saved.track===track||(!saved.track&&saved.index===1);
+  resumeAt=!fresh&&sameTrack&&Number.isFinite(saved.position)&&saved.position>0?saved.position:0;
+  audio.src=track;
+  sync();save();start();
  }
  audio.addEventListener('playing',()=>{waiting=false;sync();});
  audio.addEventListener('pause',sync);
- audio.addEventListener('ended',nextTrack);
  audio.addEventListener('error',()=>{
   if(!audio.error)return;
-  if(++failed<tracks.length){nextTrack();return;}
   notice.textContent='音乐暂时无法播放，请重试。';
   sync();
  });
@@ -76,8 +75,8 @@
   if(!audio.paused&&!audio.ended){
    enabled=false;waiting=false;pause();
   }else{
-   enabled=true;failed=0;notice.textContent='';
-   if(audio.error)pick(index);
+   enabled=true;notice.textContent='';
+   if(audio.error)audio.load();
    if(hero&&!hero.muted)hero.muted=true;
    start();
   }
