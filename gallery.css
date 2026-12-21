@@ -45,7 +45,7 @@ dialog::backdrop{background:#040508b8}
 .hero-foot{inset-inline:var(--gutter);bottom:max(25px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center}
 .explore{justify-self:start;grid-column:1;grid-row:1;margin-left:53px}.explore span{left:52px;top:11px;font-family:var(--mono);color:#eaedf0}
 .sound{grid-column:1;grid-row:1}.scroll-cue{grid-column:2;grid-row:1;justify-self:center;pointer-events:auto;min-height:44px;display:grid;place-items:center;gap:4px;font:.82rem var(--mono)}
-.scroll-cue span{width:1px;height:21px;background:#d0d4dcaa}.scroll-cue:hover span{background:#fff}
+.scroll-cue span{width:1px;height:21px;background:var(--plaster)}.scroll-cue:hover span{background:#fff}
 .copyright{grid-column:3;grid-row:1;font-family:var(--mono);color:#ebedf0}
 .stage::after{background:linear-gradient(180deg,#05060980,transparent 19%,transparent 52%,#080a10 100%)}
 .page{padding-inline:var(--gutter)}.page h2{font-size:clamp(3rem,7.9vw,8rem);letter-spacing:-.073em;font-weight:400}.section-kicker,.eyebrow,.result-count{font-family:var(--mono);letter-spacing:.095em}
@@ -120,7 +120,7 @@ body{overflow-x:clip}
 .dots,.circle,.explore,.x,.pill,.menu .x{background:#18140fe8;color:#f0e4c7;border-color:#9a8357a6;border-radius:0}
 .pill:hover,.dots:hover,.circle:hover,.explore:hover,.x:hover{background:#ddc38b;border-color:#ddc38b;color:#19140e}
 .hero--video,.hero--video .stage,.hero--video .stage:active{background:#11100d}
-.hero-index{border-color:#bfa67267;color:#ece1c6}
+.hero-index{border-color:var(--olive);color:#ece1c6}
 .page h2,.menu a,.detail h2,.footer p{font-family:var(--display);font-weight:400;letter-spacing:-.035em;color:var(--ink)}
 .page h2{font-size:clamp(2.7rem,7.6vw,7.3rem)}
 .selected{background:radial-gradient(ellipse at 76% 25%,#30281c 0,transparent 53%),linear-gradient(#11100d,#100e0c 82%)}
@@ -285,7 +285,7 @@ body,body *{font-family:var(--vesy)!important}
 .card .meta,.featured-card .meta{display:flex;justify-content:start;align-items:flex-start;gap:12px;padding:0;border:0}
 .featured-card .meta,#works .card .meta{margin-top:15px}
 .card .meta .name{display:block;color:#a6a19b;font-size:.84rem;font-weight:400;line-height:1.45;letter-spacing:.012em;overflow-wrap:anywhere}
-.caption-dot{display:block;flex:0 0 4px;width:4px;height:4px;border-radius:50%;background:#f7f4ee;margin-top:.42rem}
+.caption-dot{display:block;flex:0 0 4px;width:4px;height:4px;border-radius:50%;background:var(--rust);margin-top:.42rem}
 @media(max-width:720px){
  .selected{padding-inline:16px}
  .selected-heading{margin-bottom:22px}
@@ -308,17 +308,43 @@ body,body *{font-family:var(--vesy)!important}
 .plain-prelude .enter-gallery{margin:0;color:#e9d5af;border:1px solid #b4a07d;background:transparent}
 .plain-prelude .enter-gallery:is(:hover,:focus-visible){color:#16110c;background:#e9d5af;outline-color:#e9d5af}
 
-/* Cooler monochrome type, red emphasis, and Riptype violet for the mark. */
+/* v59 · Interior study. The paper and the projection room use opposite contrast. */
 :root{
- --paper:#121212;--surface:#181818;--raised:#292929;--ink:#f3f1ee;--muted:#c0c0c3;--line:#3d3d3d;
- --accent:#f2797d;--active-tint:#2a1c20;--select-ink:#171225;--select-paper:#9483ed
+ --plaster:#b9b8ae;
+ --chalk:#e6e4e2;
+ --olive:#656a57;
+ --pine:#2c473f;
+ --rust:#6c342b;
+ --brass:#bca671;
+ --umber:#2a1911;
+ --soot:#100d0a;
+ --paper:var(--soot);--surface:var(--umber);--raised:#3d291e;
+ --ink:var(--chalk);--muted:var(--plaster);--line:#817466;
+ --accent:var(--brass);--active-tint:var(--soot);
+ --select-ink:var(--soot);--select-paper:var(--brass)
 }
-::selection{color:var(--select-ink);background:var(--select-paper)}
-.plain-prelude .poem,.selected,.projects,.photo,.footer,.hero--video,.hero--video .stage,.hero--video .stage:active{background:var(--paper)}
-.header,.archive .header{background:#121212f0;color:var(--ink);border-bottom-color:var(--line)}
+.intro-page{--paper:var(--umber);background:var(--paper)}
+.intro-page .poem{
+ background-color:var(--paper);
+ background-image:url('./grain.svg'),radial-gradient(ellipse at 42% 108%,var(--soot),transparent 68%),
+  radial-gradient(ellipse at 85% -35%,#656a5799,transparent 62%);
+ background-size:90px 60px,cover,cover;
+ background-blend-mode:soft-light,normal,normal
+}
+.selected,.projects,.photo{
+ color-scheme:light;
+ --paper:var(--plaster);--ink:var(--umber);--muted:var(--pine);--line:var(--olive);
+ --raised:transparent;--accent:var(--rust);--active-tint:var(--chalk);
+ --select-ink:var(--chalk);--select-paper:var(--rust);
+ color:var(--ink)
+}
+.menu{--surface:var(--pine);--muted:var(--chalk);--line:var(--plaster);--accent:var(--chalk)}
+*::selection{color:var(--select-ink);background:var(--select-paper)}
+.selected,.projects,.photo,.footer,.hero--video,.hero--video .stage,.hero--video .stage:active{background:var(--paper)}
+.header,.archive .header{background:var(--soot);color:var(--ink);border-bottom-color:var(--line)}
 .plain-prelude .poem,.selected-heading h2,.project-head h2,.photo h2,.detail h2,.menu a,.footer p{color:var(--ink)}
 .plain-prelude .poem-ink{color:var(--ink)}
-.plain-prelude .print-stanza .print-end{color:var(--accent)}
+.plain-prelude .print-stanza .print-end{color:inherit}
 .selected-heading>p,.project-head p,.photo p,.detail p,.result-count,.project-credit,.footer small,.card .cat,.section-kicker,.menu small{color:var(--muted)}
 .card .meta .name,.hero-index,.hero-foot .copyright,.scroll-cue,#photo-grid figcaption{color:var(--muted)}
 .header nav>a,.menu a{border:1px solid transparent}
@@ -328,7 +354,7 @@ body,body *{font-family:var(--vesy)!important}
 .detail[open]{border-color:var(--line)}
 .card .picture,.detail figure{background:var(--paper)}
 .card .picture[data-cloth]{background-color:transparent}
-dialog::backdrop{background:#080808cc}
+dialog::backdrop{background:#100d0acc}
 :is(.pill,.dots,.circle,.explore,.x,.filters button){color:var(--ink);background:var(--raised);border:1px solid var(--line)}
 :is(.pill,.dots,.circle,.explore,.x,.filters button):hover{color:var(--accent);background:var(--active-tint);border-color:var(--line)}
 :is(.filters button[aria-pressed="true"],.dots[aria-expanded="true"],.circle[aria-pressed="true"],.explore[data-playing="true"]){color:var(--accent);background:var(--active-tint);border-color:var(--line)}
@@ -345,6 +371,20 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.plain-prelude .enter-
 /* Keep the light profile of the chosen specimen for display, but legible labels at small sizes. */
 .page h2,.detail h2,.footer p{font-weight:200}
 
+/* Olive on plaster is decorative. Use pine or rust for text and controls. */
+.selected .pill,.projects :is(.pill,.filters button){border-color:var(--pine)}
+.projects .filters button[aria-pressed=true]{color:var(--chalk);background:var(--pine);border-color:var(--pine)}
+.projects .filters button:not([aria-pressed=true]):hover,
+:is(.selected,.projects) .pill:hover{color:var(--chalk);background:var(--rust);border-color:var(--rust)}
+.selected .pill:hover .archive-total{color:inherit}
+.projects .section-kicker{color:var(--rust)}
+.header .dots,.hero-foot .circle.sound,.hero-foot .video-toggle{color:var(--chalk);background:var(--soot);border-color:var(--line)}
+.header .dots:is(:hover,[aria-expanded=true]),.hero-foot button:is(:hover,[aria-pressed=true],[data-playing=true]){
+ color:var(--brass);border-color:var(--brass);background:var(--umber)
+}
+.menu .x{background:transparent;border-color:var(--plaster);color:var(--chalk)}
+.menu a:is(:hover,[aria-current="location"]){text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:.18em}
+.detail .project-slide-controls .pill:enabled:hover,.detail .x:hover,.menu .x:hover{background:var(--soot);color:var(--brass)}
 /* One complete image per swipe, with native touch scroll and desktop controls. */
 .project-carousel{margin:18px 0 24px;min-width:0}
 .project-slides{display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
@@ -377,7 +417,7 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.plain-prelude .enter-
 
 /* The gallery score starts only after an explicit press and is independent of the reel. */
 .gallery-audio{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:9}
-.gallery-audio-toggle{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:2px;background:#181818e8;color:var(--ink);letter-spacing:.08em;font-size:.72rem}
+.gallery-audio-toggle{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:2px;background:var(--soot);color:var(--ink);letter-spacing:.08em;font-size:.72rem}
 .gallery-audio-toggle:is(:hover,[aria-pressed=true]){border-color:var(--select-paper)}
 .gallery-audio-bars{display:flex;gap:2px;align-items:center;justify-content:center;width:20px;height:18px;color:var(--select-paper)}
 .gallery-audio-bars i{width:2px;height:4px;background:currentColor;transform-origin:center}
@@ -400,8 +440,8 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.plain-prelude .enter-
 
 /* Reference passes 6–8: one image bridges card and case, then the editorial text settles. */
 .detail{width:min(94vw,1360px);min-height:min(66svh,610px);max-height:91svh;border-radius:12px;overscroll-behavior:contain}
-.detail::backdrop{background:#080808ad;backdrop-filter:blur(5px)}
-.detail .x{width:auto;min-width:72px;min-height:44px;height:auto;display:flex;gap:8px;align-items:center;justify-content:center;margin:clamp(8px,1.2vw,18px);padding:0 13px;border-radius:100px;border:1px solid var(--line);background:#171717ee;color:var(--ink);font-size:.82rem}
+.detail::backdrop{background:#100d0aad;backdrop-filter:blur(5px)}
+.detail .x{width:auto;min-width:72px;min-height:44px;height:auto;display:flex;gap:8px;align-items:center;justify-content:center;margin:clamp(8px,1.2vw,18px);padding:0 13px;border-radius:100px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:.82rem}
 .detail .x b{font-size:1.26rem;font-weight:400;line-height:1}
 .detail .x:is(:hover,:focus-visible){border-color:var(--select-paper)}
 .detail .case-layout{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.36fr);align-items:center;gap:clamp(18px,4.2vw,64px);padding:clamp(14px,3.2vw,50px)}
@@ -411,7 +451,7 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.plain-prelude .enter-
 .detail .case-summary h2{font-size:clamp(2.3rem,5.1vw,5.8rem);letter-spacing:-.047em;overflow-wrap:anywhere;margin:16px 0 20px}
 .detail .case-summary p{color:var(--muted);font-size:clamp(1rem,1.3vw,1.15rem)}
 .detail .case-media>figure,.detail .case-media .project-carousel{margin:0}
-.detail .case-media>figure{background:#0c0c0c}
+.detail .case-media>figure{background:var(--soot)}
 .detail .case-media .project-carousel figure{height:clamp(210px,60svh,720px)}
 .detail .case-media .project-credit{margin:12px 0 0;color:var(--muted);font-size:.8rem}
 .case-flight{position:fixed;left:0;top:0;max-width:none;max-height:none;z-index:20;pointer-events:none;transform-origin:0 0}
@@ -436,7 +476,7 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.plain-prelude .enter-
 
 /* Pass 9: connect the video room and the first piece without replaying the mark. */
 .hero--video .stage{transform:translateY(calc(var(--depart,0) * 22px))}
-.hero--video .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#12121208 40%,var(--paper));opacity:calc(var(--depart,0) * .9);pointer-events:none}
+.hero--video .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#100d0a08 40%,var(--paper));opacity:calc(var(--depart,0) * .9);pointer-events:none}
 .selected-heading h2{transform:translateY(calc((1 - var(--work-arrival,1)) * 24px));opacity:calc(.38 + var(--work-arrival,1) * .62)}
 .selected-heading p{transform:translateY(calc((1 - var(--work-arrival,1)) * 34px));opacity:calc(.35 + var(--work-arrival,1) * .65)}
 :where(html[data-less-effects]) .hero--video .stage,:where(html[data-less-effects]) .selected-heading h2,:where(html[data-less-effects]) .selected-heading p{transform:none;opacity:1}:where(html[data-less-effects]) .hero--video .stage::after{opacity:0}
@@ -444,14 +484,14 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.plain-prelude .enter-
 /* Pass 10: small sound label and a listening line that doesn't frame the artwork. */
 @media(min-width:721px){
  .gallery-audio{right:max(3.65vw,env(safe-area-inset-right));bottom:max(34px,env(safe-area-inset-bottom))}
- .gallery-audio-toggle{gap:11px;padding:0 4px 0 10px;border:0;background:none;text-shadow:0 1px 7px #101010;letter-spacing:.10em}
+ .gallery-audio-toggle{gap:11px;padding:0 4px 0 10px;border:0;background:none;text-shadow:none;letter-spacing:.10em}
  .gallery-audio-bars{display:none}
  .audio-trace{display:block;width:29px;height:1px;background:currentColor;opacity:.55;position:relative;transform-origin:right;transition:scale .26s,opacity .26s}
  .gallery-audio-toggle:is(:hover,[aria-pressed=true]) .audio-trace{scale:1.19 1;opacity:1;color:var(--select-paper)}
  .gallery-audio-toggle[aria-pressed=true] .audio-trace::after{content:"";position:absolute;left:0;top:0;width:35%;height:1px;background:var(--ink);animation:audio-trace 1.8s ease-in-out infinite alternate}
  @keyframes audio-trace{from{transform:translateX(0);opacity:.26}to{transform:translateX(180%);opacity:1}}
 }
-@media(max-width:720px){.audio-trace{display:none}.gallery-audio-toggle{border-radius:50%;background:#121212d9}}
+@media(max-width:720px){.audio-trace{display:none}.gallery-audio-toggle{border-radius:50%;background:var(--soot)}}
 :where(html[data-less-effects]) .audio-trace::after{animation:none!important}
 @media(max-width:720px){
  .detail .case-summary{display:contents}
@@ -469,15 +509,15 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.plain-prelude .enter-
 
 /* Keep inertial scroll and the fixed overlay on lightweight compositor changes. */
 :root:has(.detail){scrollbar-gutter:stable}
-.detail::backdrop{backdrop-filter:none;background:#090909b8}
+.detail::backdrop{backdrop-filter:none;background:#100d0ab8}
 .card .card-preview-strip img,.card .card-preview-strip:hover img{filter:none;transition:none}
-.card .picture[data-cloth]{background-color:#121212}
+.card .picture[data-cloth]{background-color:var(--paper)}
 .detail[data-case-phase=leave] .case-media>figure,.detail[data-case-phase=leave] .project-slides{background:transparent}
 @media(max-width:720px){:root:has(.detail){scrollbar-gutter:auto}}
 
 /* Report handoff: the artwork is the destination, not an inset to the text. */
 .detail{width:min(96vw,1560px);min-height:0;max-height:94svh}
-.detail[open]{border-color:#414141}
+.detail[open]{border-color:var(--line)}
 .detail .case-layout{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:24px;padding:0 clamp(12px,3vw,45px) clamp(28px,5vw,72px)}
 .detail .case-media{grid-row:1;min-width:0;container-type:inline-size}
 .detail .case-summary{display:block;grid-row:2;max-width:76ch;padding:12px 0 0}
@@ -526,14 +566,14 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.plain-prelude .enter-
 [data-less-effects] .card .picture[data-cloth]>img,[data-less-effects] .card-preview-frame[data-cloth] img{opacity:1}
 
 /* Give the reel the visual center, and make the next section legible. */
-.selected-heading .selected-eyebrow{margin-bottom:8px;color:var(--muted);font-size:.79rem;letter-spacing:.14em}
+.selected-heading .selected-eyebrow{margin-bottom:8px;color:var(--rust);font-size:.79rem;letter-spacing:.14em}
 .selected-heading h2{font-size:clamp(2.6rem,5.4vw,5.75rem);font-weight:300;line-height:.98}
 .hero--video .hero-foot .circle,.hero--video .hero-foot .video-toggle{min-width:44px;min-height:44px}
 .hero--video .speaker-on,.hero--video [aria-pressed=true] .speaker-off{display:none}
 .hero--video [aria-pressed=true] .speaker-on{display:block}
 .gallery-audio .audio-note{display:none}
 @media(max-width:720px){
- .gallery-audio .gallery-audio-toggle{gap:5px;padding:0 9px;border-radius:99px;background:#141414eb}
+ .gallery-audio .gallery-audio-toggle{gap:5px;padding:0 9px;border-radius:99px;background:var(--soot)}
  .gallery-audio .gallery-audio-bars{display:none}
  .gallery-audio .audio-note{display:block;order:-1;color:var(--select-paper)}
  .gallery-audio .gallery-audio-label{display:block;font-size:.66rem;letter-spacing:0}
@@ -568,6 +608,10 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.plain-prelude .enter-
  .hero--video .hero-foot{top:calc(var(--reel-top) + var(--reel-h) + 14px);bottom:auto}
 }
 
+/* A fixed control crosses both the light wall and the dark film. */
+@media(min-width:721px){
+ :is(.archive,.gallery-home) .gallery-audio-toggle{background:#100d0aeb;padding-inline:12px;border-radius:2px}
+}
 /* Keep the portrait video clear of the header and safe area. */
 .intro-page.plain-prelude .poem{
  padding-block:max(clamp(28px,5svh,58px),env(safe-area-inset-top)) max(clamp(28px,5svh,58px),env(safe-area-inset-bottom));
@@ -635,7 +679,7 @@ a:focus-visible,button:focus-visible,.stage:focus-visible,.plain-prelude .enter-
 .home-work-card .case-thumb{scroll-margin-block:58px}
 .art-failure{
  position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);
- z-index:3;background:#121212eb;color:var(--ink);font-size:.8rem;line-height:1.5;
+ z-index:3;background:var(--paper);color:var(--ink);font-size:.8rem;line-height:1.5;
  padding:10px 14px;text-align:center;max-width:90%;width:max-content;
 }
 button.art-failure{border:1px solid var(--line);cursor:pointer;min-height:44px}
